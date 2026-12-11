@@ -1,0 +1,15 @@
+{{- /* /notes/: every content/random/*.md in full, newest first, on one page.
+     The date links to the note's own page, /notes/<filename>/. */ -}}
+{{ define "main" }}
+<div class="home">
+    {{ with site.GetPage "/random" }}{{ range .RegularPages.ByDate.Reverse }}
+    <article class="note">
+        {{ with .Title }}<h2>{{ . }}</h2>{{ end }}
+        <p><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a></p>
+        <div class="prose">
+            {{ .Content }}
+        </div>
+    </article>
+    {{ end }}{{ else }}{{ errorf "random.html: content/random not found" }}{{ end }}
+</div>
+{{ end }}
